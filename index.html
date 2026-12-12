@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Learning Hub concept prototype</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/hub.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div class="proto" role="note"><span><b>Concept prototype.</b> Sample data. Not the CIFFC Learning Hub.</span><span>Sample learner, sample agencies, simulated sign-in and progress.</span></div>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/home" aria-label="Learning Hub concept, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#17453d"/><path d="M8 29 L16 15 L21 23 L25 17 L32 29Z" fill="#f0c24b"/><circle cx="28" cy="11" r="3" fill="#fff" fill-opacity=".85"/></svg>
+      <span>Learning Hub <span style="font-weight:400;color:#4f5c58">concept</span></span>
+    </a>
+    <nav class="primary" id="nav" aria-label="Main"></nav>
+    <div class="tools">
+      <label for="role">View as</label>
+      <select id="role" aria-label="View as">
+        <option value="learner">Learner</option>
+        <option value="contact">Agency training contact</option>
+        <option value="instructor">Instructor</option>
+        <option value="team">Training team</option>
+      </select>
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="iu">ᐃᓄᒃᑎᑐᑦ</option>
+      </select>
+      <span class="avatar" id="me" title="Sample learner" aria-label="Sample learner"></span>
+    </div>
+  </div>
+  <nav class="sub" id="subnav" aria-label="Pages for this role" hidden></nav>
+</header>
+<main>
+  <div id="langnote"></div>
+  <div id="view"></div>
+</main>
+<footer>Concept prototype by Zulqar Nayen, built from the public Hub, a guest preview and a learner account. Sample data throughout. Not connected to any CIFFC system. Photos are AI-generated illustrations. Keys: <b>N</b> design notes, <b>T</b> guided tour, arrow keys move through it, <b>Esc</b> ends it. <button class="lnkbtn" data-w="start">Restart the tour</button></footer>
+<div class="dock" role="group" aria-label="Presenter tools">
+  <button id="btn-notes" aria-pressed="false">Design notes</button>
+  <button id="btn-tour" aria-pressed="false">Tour</button>
+  <button id="btn-reset" title="Clear the demo's answers and go back to Home">Reset</button>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
