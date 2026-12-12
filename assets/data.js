@@ -119,9 +119,9 @@ window.HUB = {
             ["Lending agencies only see requests the next morning.", false, "Not quite. Check the request's status first: a saved request stays with you until you submit it."],
             ["Personnel requests need a phone call before they appear.", false, "Not quite. Check the request's status first: a saved request stays with you until you submit it."]] },
       { q: "After you submit, the date the crew is needed moves up by a day. What do you do?",
-        o: [["Submit a second request with the new date.", false, "That would leave two open requests for the same crew. Update the one you already submitted."],
-            ["Update the submitted request, so everyone sees the new date.", true, "Right. One request, kept current, is what the lending agencies work from."],
-            ["Leave it, and tell the crew when they arrive.", false, "The lending agency plans travel from the request. Update it so they see the new date."]] }
+        o: [["Submit a second request with the new date.", false, "That would leave two open requests for the same crew. Send a change request on the one you already submitted."],
+            ["Send a change request, so everyone sees the new date.", true, "Right. You can't edit a submitted request, so a change request keeps the one request current for the lending agencies."],
+            ["Leave it, and tell the crew when they arrive.", false, "The lending agency plans travel from the request. Send a change request so they see the new date."]] }
     ],
     scenario: [
       { s: "Sample Fire 042 has grown overnight. Your agency needs a 20-person crew by Thursday.", q: "What do you start in ROADS?",
@@ -129,7 +129,7 @@ window.HUB = {
       { s: "You saved the request before lunch. At 3 p.m. no lending agency has responded, and the status still reads Draft.", q: "What's the first thing to do?",
         o: [["Phone each lending agency about it.", false], ["Open the draft and submit it.", true], ["Create the request again from scratch.", false]] },
       { s: "The request is submitted. Then the incident team tells you they need the crew a day earlier, on Wednesday.", q: "How do you handle the new date?",
-        o: [["Update the submitted request with the new date.", true], ["Submit a second request for Wednesday.", false], ["Wait, and tell the crew when they arrive.", false]] },
+        o: [["Send a change request with the new date.", true], ["Submit a second request for Wednesday.", false], ["Wait, and tell the crew when they arrive.", false]] },
       { s: "A lending agency has filled the order. This morning the crew checked in at the staging area.", q: "What do you do in ROADS now?",
         o: [["Nothing. The lending agency closes it out.", false], ["Confirm the crew's arrival on the order.", true], ["Submit a new request to show they arrived.", false]] },
       { s: "Two weeks later the fire is contained, and the crew's assignment ends tomorrow.", q: "Which step comes next?",
