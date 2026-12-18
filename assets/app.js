@@ -358,6 +358,7 @@
       window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
     } else window.scrollTo({ top: 0, behavior: "instant" });
     requestAnimationFrame(function () { requestAnimationFrame(function () { wPlace(); $("#wt-title").focus({ preventScroll: true }); }); });
+    clearTimeout(W.t1); clearTimeout(W.t2); W.t1 = setTimeout(wPlace, 400); W.t2 = setTimeout(wPlace, 1200);
   }
   function wPlace() {
     if (W.i < 0) return; var st = H.walk[W.i], hole = $("#wt-hole"), pop = $("#wt-pop"), t = st.sel ? $(st.sel) : null, vw = innerWidth, vh = innerHeight;
