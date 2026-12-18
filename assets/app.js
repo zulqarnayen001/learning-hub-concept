@@ -237,7 +237,7 @@
     return crumbs([["Home", "#/home"], ["Operations"]]) + '<h1 tabindex="-1">Operations: training readiness</h1><p class="lede">A few measures people can act on. Sent by email each week in the month before the season.</p>' +
       '<p class="callout warn" id="ops-label"><b>Outside Moodle.</b> Moodle\'s reports are tables. These charts would be drawn in Excel or Power BI from the weekly report export.</p>' +
       note({ idea: "Three kinds of number: who's ready before the season, whether ROADS duty officers are trained, and how support is going. Year one sets the starting point.", build: [["core", "Custom reports on completion by cohort, scheduled by email."], ["tech", "Charts like these would be drawn from the report's export. Moodle's own reports are tables."]], ask: "Which two or three numbers would Operations actually use? Agencies own the readiness call, and the Hub only shows what it can see." }) +
-      '<div class="grid g4"><div class="stat"><b>76%</b><span>of duty officers ready (sample)</span></div><div class="stat"><b>41</b><span>certified on the current ROADS release (sample)</span></div><div class="stat"><b>12</b><span>support questions this month (sample)</span></div><div class="stat"><b>1 day</b><span>typical time to answer (sample)</span></div></div>' +
+      '<div class="grid g4" id="ops-stats"><div class="stat"><b>76%</b><span>of duty officers ready (sample)</span></div><div class="stat"><b>41</b><span>certified on the current ROADS release (sample)</span></div><div class="stat"><b>12</b><span>support questions this month (sample)</span></div><div class="stat"><b>1 day</b><span>typical time to answer (sample)</span></div></div>' +
       '<div class="split" style="margin-top:1.2rem"><div class="card"><h2>Duty officers ready, by agency</h2>' + H.agencies.map(function (a) { return '<div class="hbar"><span>' + a[0] + "</span>" + bar(a[1], a[1] < 60 ? "red" : a[1] < 80 ? "amber" : "") + "<b>" + a[1] + "%</b></div>"; }).join("") + '<p class="meta">Sample agencies and sample numbers.</p></div>' +
       '<div><div class="card"><h3>What people ask about most</h3><div class="hbar" style="grid-template-columns:7rem 1fr 2rem"><span>Sign-in</span>' + bar(70) + '<b>5</b></div><div class="hbar" style="grid-template-columns:7rem 1fr 2rem"><span>Certificates</span>' + bar(42) + '<b>3</b></div><div class="hbar" style="grid-template-columns:7rem 1fr 2rem"><span>Enrolment</span>' + bar(28) + '<b>2</b></div><div class="hbar" style="grid-template-columns:7rem 1fr 2rem"><span>ROADS steps</span>' + bar(28) + "<b>2</b></div></div>" +
       '<div class="card" style="margin-top:1rem"><h3>Before the season</h3><p class="meta" style="margin:0">Content frozen, pilot with a few duty officers, fixes, launch, then a weekly report to agency leads.</p></div></div></div>';
@@ -257,7 +257,7 @@
     return crumbs([["Home", "#/home"], ["Course standard"]]) + '<h1 tabindex="-1">Course standard</h1><p class="lede">One checklist for every course, whether the team builds it or a contractor does. A course goes live when every box is ticked.</p>' + teamDoc() +
       note({ seen: "The Danger Tree request for proposals already asks for the right things: SCORM 1.2, phone-friendly, captions, source files, multi-agency testing.", idea: "Turn those into one standing checklist, with review gates. Danger Tree is the natural first use. Its final version is due at the start of February.", build: [["core", "The checklist lives as a course template plus a one-page document. Each new course starts as a copy of the template."]], ask: "Would this role take Danger Tree through to launch?" }) +
       '<div class="card" style="margin-bottom:1rem"><div class="sec-h"><h2 style="margin:0">Danger Tree Recognition: release check</h2><span id="std-count" class="chip info">' + done + " of " + total + ' ticked (sample)</span></div><p class="meta" style="margin:.3rem 0 0">Tick a box to see the count change. The ticks are sample data.</p></div>' +
-      '<div class="grid g3">' + groups + '</div><section><h2>What I saw as a learner in November</h2><p class="lede">These are observations from the outside. The team will know the history behind each one.</p><div class="tw"><table><thead><tr><th>Course</th><th>Accessibility</th><th>Completion and certificate</th><th>Languages and card</th></tr></thead><tbody>' +
+      '<div class="grid g3" id="std-list">' + groups + '</div><section><h2>What I saw as a learner in November</h2><p class="lede">These are observations from the outside. The team will know the history behind each one.</p><div class="tw"><table><thead><tr><th>Course</th><th>Accessibility</th><th>Completion and certificate</th><th>Languages and card</th></tr></thead><tbody>' +
       H.health.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div></section>";
   };
   P.languages = function () {
@@ -322,17 +322,17 @@
     [].forEach.call(document.querySelectorAll("#cat .ccard"), function (c) { var ok = (!a || c.dataset.area === a) && (!l || c.dataset.lives === l) && (!q || c.dataset.text.indexOf(q) >= 0); c.hidden = !ok; if (ok) n++; });
     $("#f-count").textContent = n + " of " + H.courses.length + " courses"; $("#f-empty").hidden = n > 0;
   }
-  /* ---------- guided walkthrough: behaves like Moodle's User tours ---------- */
-  var W = { i: -1 }, WKEY = "hubproto.walk";
+  /* ---------- guided tour: behaves like Moodle's User tours. Stops live in data.js (walk). ---------- */
+  var W = { i: -1 }, WKEY = "hubproto.walk3";
   function wSeen() { try { return localStorage.getItem(WKEY) === "done"; } catch (e) { return false; } }
   function wMark() { try { localStorage.setItem(WKEY, "done"); } catch (e) {} }
-  function wEls() { if (!$("#wt-pop")) document.body.insertAdjacentHTML("beforeend", '<div id="wt-block" hidden></div><div id="wt-hole" hidden></div><div id="wt-pop" role="dialog" aria-modal="true" aria-labelledby="wt-title" hidden></div>'); }
+  function wEls() { if (!$("#wt-pop")) document.body.insertAdjacentHTML("beforeend", '<div id="wt-block" hidden></div><div id="wt-hole" hidden></div><div id="wt-pop" role="dialog" aria-modal="true" aria-labelledby="wt-title" aria-describedby="wt-desc" hidden></div>'); }
   function wOpen() { wEls(); $("#wt-block").hidden = false; $("#wt-hole").hidden = false; $("#wt-pop").hidden = false; document.body.classList.add("walking"); $("#btn-tour").setAttribute("aria-pressed", "true"); }
   function walkWelcome() {
     wOpen(); W.i = -2; var pop = $("#wt-pop"), hole = $("#wt-hole");
     hole.className = "none"; hole.removeAttribute("style"); pop.className = "center welcome"; pop.removeAttribute("style");
-    pop.innerHTML = '<img class="wt-img" src="assets/img/hero.jpg" alt=""><div class="wt-body"><h2 id="wt-title" tabindex="-1">Welcome to the Learning Hub concept</h2><p>This is a prototype of how CIFFC\'s Learning Hub could work, using what Moodle can do. Everything in it is sample data.</p><p>A short tour shows you where things are. It takes about two minutes, and you can end it at any time.</p>' +
-      '<div class="wt-ctl"><button class="btn hot" data-w="start">Start the tour</button><button class="btn alt" data-w="end">Explore on my own</button></div><p class="meta" style="margin:.8rem 0 0">You can restart the tour any time with the Tour button at the bottom right.</p></div>';
+    pop.innerHTML = '<img class="wt-img" src="assets/img/hero.jpg" alt=""><div class="wt-body"><h2 id="wt-title" tabindex="-1">A short tour of the Learning Hub concept</h2><div id="wt-desc"><p>Hi, I\'m Zulqar. I built this concept for our conversation about the Learning Hub. It uses sample data, and it isn\'t connected to any CIFFC system.</p><p>The tour has ' + H.walk.length + ' stops and takes about five minutes. At each stop, I explain what you\'re looking at, what it builds on in today\'s Hub, and how I see it working.</p><p>Everything here uses Moodle\'s own features and setup, plus a few well-known add-ons. Stop ' + (H.walk.length - 1) + ' shows that check, screen by screen.</p></div>' +
+      '<div class="wt-ctl"><button class="btn hot" data-w="start">Start the tour</button><button class="btn alt" data-w="end">Skip, I\'ll explore on my own</button></div><p class="meta" style="margin:.8rem 0 0">You can restart it any time with the <b>Take the tour</b> button at the bottom right. Keys: arrows move through it, Esc closes it.</p></div>';
     $("#wt-title").focus();
   }
   function walkGo(i) {
@@ -346,11 +346,14 @@
     var st = H.walk[W.i], t = st.sel ? $(st.sel) : null, pop = $("#wt-pop"), n = H.walk.length, last = W.i === n - 1;
     if (t && !t.getClientRects().length) t = null;
     pop.className = ""; pop.removeAttribute("style");
-    pop.innerHTML = '<div class="wt-body"><p class="wt-n">Step ' + (W.i + 1) + " of " + n + '</p><h2 id="wt-title" tabindex="-1">' + st.t + "</h2><p>" + st.b + "</p>" + (st.m ? '<p class="wt-m"><b>In Moodle:</b> ' + st.m + "</p>" : "") +
-      '<div class="wt-bar" aria-hidden="true"><i style="width:' + Math.round((W.i + 1) / n * 100) + '%"></i></div>' +
-      '<div class="wt-ctl">' + (W.i ? '<button class="btn sm alt" data-w="back">← Back</button>' : "") + '<span class="sp"></span><button class="lnkbtn" data-w="end">End tour</button><button class="btn sm hot" data-w="next">' + (last ? "Finish" : "Next →") + "</button></div></div>";
+    var sec = function (lbl, txt) { return txt ? '<h3 class="wt-l">' + lbl + "</h3><p>" + txt + "</p>" : ""; };
+    var body = st.b ? st.b.map(function (x) { return "<p>" + x + "</p>"; }).join("") : sec("What you're looking at", st.see) + sec("What it builds on", st.adds) + sec("How I see it working", st.how);
+    pop.innerHTML = '<div class="wt-head"><p class="wt-n">Stop ' + (W.i + 1) + " of " + n + '</p><button class="wt-x" data-w="end" aria-label="Close the tour">×</button></div>' +
+      '<div class="wt-body" id="wt-scroll"><h2 id="wt-title" tabindex="-1">' + st.t + '</h2><div id="wt-desc">' + body + "</div>" + (st.x ? '<p class="wt-try">' + st.x + "</p>" : "") + (st.m ? '<p class="wt-m"><b>In Moodle:</b> ' + st.m + "</p>" : "") + "</div>" +
+      '<div class="wt-foot"><div class="wt-bar" role="progressbar" aria-label="Tour progress" aria-valuemin="1" aria-valuemax="' + n + '" aria-valuenow="' + (W.i + 1) + '"><i style="width:' + Math.round((W.i + 1) / n * 100) + '%"></i></div>' +
+      '<div class="wt-ctl">' + (W.i ? '<button class="btn sm alt" data-w="back">← Back</button>' : "") + '<span class="sp"></span><button class="lnkbtn" data-w="end">Skip tour</button><button class="btn sm hot" data-w="next">' + (last ? "Finish" : "Next →") + "</button></div></div>";
     if (t) {
-      var mob = innerWidth <= 640, hb = $("header.top").getBoundingClientRect(), hdr = mob ? 12 : (hb.bottom - hb.top) + 16, r = t.getBoundingClientRect(), ph = mob ? 0 : pop.offsetHeight + 34, room = mob ? innerHeight * .5 : innerHeight - hdr - 16, y;
+      var mob = innerWidth <= 640, hb = $("header.top").getBoundingClientRect(), hdr = mob ? 12 : (hb.bottom - hb.top) + 16, r = t.getBoundingClientRect(), ph = mob ? 0 : pop.offsetHeight + 34, room = mob ? innerHeight * .42 : innerHeight - hdr - 16, y;
       if (st.top) y = 0; else if (r.height + ph <= room) y = scrollY + r.top - hdr - (room - r.height - ph) / 2; else y = scrollY + r.top - hdr;
       window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
     } else window.scrollTo({ top: 0, behavior: "instant" });
@@ -363,13 +366,15 @@
     if (!t) { hole.className = "none"; hole.removeAttribute("style"); pop.classList.add("center"); return; }
     var r = t.getBoundingClientRect(), p = 8, top = Math.max(4, r.top - p), bot = Math.min(vh - 4, r.bottom + p);
     hole.className = ""; hole.style.left = Math.max(4, r.left - p) + "px"; hole.style.top = top + "px"; hole.style.width = Math.min(vw - 8, r.width + 2 * p) + "px"; hole.style.height = Math.max(0, bot - top) + "px";
+    pop.style.maxHeight = "";
     if (vw <= 640) return;
-    var pw = pop.offsetWidth, ph = pop.offsetHeight, g = 14, x, y;
-    if (r.bottom + p + g + ph < vh - 8) y = r.bottom + p + g;
-    else if (r.top - p - g - ph > 8) y = r.top - p - g - ph;
+    var pw = pop.offsetWidth, ph = pop.offsetHeight, g = 14, x, y, below = vh - (r.bottom + p + g) - 8, above = r.top - p - g - 8;
+    if (ph <= below) y = r.bottom + p + g;
+    else if (ph <= above) y = r.top - p - g - ph;
     else if (r.right + p + g + pw < vw - 8) { x = r.right + p + g; y = Math.min(Math.max(12, r.top), vh - ph - 12); }
     else if (r.left - p - g - pw > 8) { x = r.left - p - g - pw; y = Math.min(Math.max(12, r.top), vh - ph - 12); }
-    else { x = vw - pw - 24; y = vh - ph - 24; }
+    else if (Math.max(below, above) >= ph - 40) { if (below >= above) { y = r.bottom + p + g; pop.style.maxHeight = below + "px"; } else { pop.style.maxHeight = above + "px"; y = r.top - p - g - pop.offsetHeight; } }
+    else { x = vw - pw - 16; y = Math.max(12, vh - ph - 16); }
     if (x === undefined) x = Math.min(Math.max(12, r.left), vw - pw - 12);
     pop.style.left = x + "px"; pop.style.top = y + "px";
   }
@@ -377,7 +382,7 @@
     if (W.i === -1) return; W.i = -1; wMark();
     ["#wt-block", "#wt-hole", "#wt-pop"].forEach(function (s) { if ($(s)) $(s).hidden = true; });
     document.body.classList.remove("walking"); $("#btn-tour").setAttribute("aria-pressed", "false");
-    toast(finished ? "That's the tour. Restart it any time with the Tour button." : "Tour closed. Restart it any time with the Tour button."); $("#btn-tour").focus();
+    toast(finished ? "That's the tour. Restart it any time with Take the tour." : "Tour closed. Restart it any time with Take the tour."); $("#btn-tour").focus();
   }
   window.addEventListener("resize", wPlace); window.addEventListener("scroll", function () { if (W.i >= 0) wPlace(); }, { passive: true });
 
